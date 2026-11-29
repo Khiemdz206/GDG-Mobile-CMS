@@ -5,6 +5,39 @@ App Flutter cho thành viên CLB: đăng ký/đăng nhập, xem lịch và sự 
 - **App**: Flutter, chạy Android và iOS.
 - **Backend**: [Supabase](https://supabase.com) (đăng nhập + database). Cấu trúc database nằm trong `supabase/migrations/`. Cách tạo project và nối app: [docs/SUPABASE.md](docs/SUPABASE.md).
 
+## Tiến độ
+
+Cập nhật lần cuối: 29/11/2026. Ai làm xong một mục thì sửa bảng này trong cùng PR.
+
+**Đã chạy được** (đã thử với Supabase thật):
+
+| Phần | Ghi chú |
+|---|---|
+| Onboarding | 4 màn giới thiệu |
+| Đăng ký, đăng nhập, đăng xuất | Bằng email, báo lỗi tiếng Việt |
+| Giữ đăng nhập | Mở lại app vào thẳng Home |
+| Trang chủ | Lịch tháng, 4 nút chức năng |
+| Hồ sơ | Xem, sửa họ tên, hiện role |
+| Danh sách sự kiện sắp tới | Đọc bảng `events`, dạng thẻ vuốt |
+
+**Có giao diện, chưa có chức năng:**
+
+| Phần | Còn thiếu |
+|---|---|
+| Nút Teammates, Leaderboards, Tools ở trang chủ | Bấm chưa làm gì |
+| Tab Memories | Chỉ có chữ giữ chỗ |
+| Chuông thông báo | Chưa làm |
+| Quên mật khẩu, đăng nhập Google | Nút chưa nối chức năng |
+| Đổi ảnh đại diện, ảnh bìa | Chưa có nơi lưu ảnh |
+| Tham gia sự kiện | Database có bảng `event_participants`, app chưa có nút |
+| Màn chi tiết sự kiện | Mở thẳng bằng đường dẫn (không qua danh sách) bị lỗi |
+
+**Chưa làm:**
+
+- Màn cho Leader tạo, sửa, xoá sự kiện (hiện phải thêm bằng SQL, xem [docs/SUPABASE.md](docs/SUPABASE.md)).
+- Tính năng bài viết (`lib/features/post/` mới có khung).
+- Bản phát hành: đang ký bằng debug key, `applicationId` vẫn là `com.example`.
+
 ## 1. Chạy app lần đầu
 
 Làm tại thư mục gốc của repo (nơi có `pubspec.yaml`).
