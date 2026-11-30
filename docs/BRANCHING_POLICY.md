@@ -48,7 +48,7 @@ Dùng để sửa các lỗi nghiêm trọng ảnh hưởng trực tiếp đến
     git merge origin/develop
     ```
 4.  **Tạo Pull Request (PR):** Đẩy nhánh lên remote và tạo PR trên GitHub/GitLab vào nhánh `develop`.
-5.  **Review Code:** Ít nhất **1 thành viên khác** phải duyệt (Approve) trước khi code được phép merge.  
+5.  **Review Code:** Ít nhất **1 thành viên khác** phải duyệt (Approve) trước khi code được phép merge. Muốn xem giao diện thì chạy nhánh đó trên Chrome (xem [README mục 3](../README.md#3-xem-thử-app-của-một-pr-trên-chrome)).  
 
 ## 4. Quy ước Commit Message (Conventional Commits)
 

@@ -67,7 +67,7 @@ Mong đợi: báo `Got dependencies!`, `git status` không thấy `pubspec.lock`
 flutter run --dart-define-from-file=env.json
 ```
 
-Trong VS Code chỉ cần bấm F5 (cấu hình **GDG CMS** đã truyền sẵn `env.json`).
+Trong VS Code chỉ cần bấm F5 (cấu hình **GDG CMS** đã truyền sẵn `env.json`). Emulator chạy nặng thì xem app trên Chrome: [mục 3](#3-xem-thử-app-của-một-pr-trên-chrome).
 
 Mong đợi: app mở màn Onboarding. Đăng ký một tài khoản test bằng email để vào Home.
 
@@ -97,7 +97,42 @@ Quy trình nhánh, PR và commit message: [docs/BRANCHING_POLICY.md](docs/BRANCH
 3. Chờ CI xanh và **một người khác** approve rồi mới merge. Không tự merge PR của mình.
 4. `develop` ổn định thì mở PR `develop` → `main` để phát hành.
 
-## 3. Cấu trúc thư mục
+## 3. Xem thử app của một PR trên Chrome
+
+Muốn xem giao diện tính năng một thành viên vừa làm mà không cần emulator (emulator chạy rất nặng máy), chạy app ngay trong Chrome. Cách này cần máy đã chạy được app (làm xong mục 1).
+
+1. Tải nhánh của PR về. Tên nhánh ghi ở đầu trang PR, ví dụ `feature/7-explore`:
+
+   ```bash
+   git fetch origin
+   git switch feature/7-explore
+   flutter pub get
+   ```
+
+2. Chạy app trên Chrome:
+
+   ```bash
+   flutter run -d chrome --dart-define-from-file=env.json
+   ```
+
+   Dùng VS Code thì chọn cấu hình **GDG CMS (Chrome)** ở tab Run and Debug rồi bấm F5.
+3. Chrome tự mở app. Bấm **F12** rồi **Ctrl+Shift+M** (chế độ điện thoại), chọn một máy như *Pixel 7* ở thanh trên để xem đúng khung điện thoại.
+4. Xem xong thì về lại nhánh của mình, ví dụ `git switch develop`.
+
+Mong đợi: app mở màn Onboarding, đăng nhập được như trên điện thoại.
+
+Lưu ý:
+
+- Mỗi lần chạy, Chrome mở một hồ sơ trống nên phải đăng nhập lại.
+- Chrome chỉ để xem giao diện và luồng màn hình. Tính năng dùng phần cứng (chụp/chọn ảnh, thông báo, mở link từ email) có thể chạy khác trên điện thoại. PR có những tính năng đó thì người làm phải thử trên điện thoại hoặc emulator và gửi ảnh/video vào PR.
+
+| Lỗi | Cách xử lý |
+|---|---|
+| `git switch` báo `would be overwritten` | Bạn còn sửa dở chưa commit. Chạy `git stash` để cất tạm, xem xong về nhánh mình rồi chạy `git stash pop` |
+| Không thấy thiết bị `chrome` | Chưa cài Chrome, hoặc chạy `flutter config --enable-web` rồi thử lại |
+| Trang trắng hoặc lỗi lạ sau khi đổi nhánh | Chạy `flutter clean`, `flutter pub get` rồi chạy lại |
+
+## 4. Cấu trúc thư mục
 
 ```
 lib/
@@ -116,12 +151,13 @@ lib/
     ├── events/               # Danh sách, thẻ vuốt và chi tiết sự kiện
     └── post/                 # Mới có khung, chưa dùng
 supabase/migrations/          # Cấu trúc database và quyền (RLS)
+web/                          # Khung để chạy app trên Chrome (chỉ dùng để xem thử)
 test/                         # Test tự động (chạy bằng flutter test)
 ```
 
 Thư viện chính: `supabase_flutter` (đăng nhập, database), `go_router` (điều hướng), `table_calendar`, `flutter_svg`, `google_fonts`.
 
-## 4. Viết test
+## 5. Viết test
 
 Test nằm trong `test/`, cấu trúc thư mục giống `lib/`. Test không gọi Supabase thật: tách phần logic (đọc dữ liệu trả về, kiểm tra cấu hình, đổi lỗi thành thông báo) ra hàm riêng rồi test hàm đó. Ví dụ [test/features/events/event_test.dart](test/features/events/event_test.dart) kiểm tra `Event.fromRow` với dữ liệu giống Supabase trả về.
 
