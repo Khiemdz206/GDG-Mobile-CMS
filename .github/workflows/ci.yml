@@ -54,5 +54,50 @@ jobs:
       - name: Test
         run: flutter test
 
-      - name: Build Android (debug)
-        run: flutter build apk --debug
+      # Build APK để cài thử trên điện thoại/emulator (bản release, nhẹ hơn bản debug nhiều).
+      # URL và key lấy từ Settings → Secrets and variables → Actions → tab Variables.
+      # Publishable key vốn nằm sẵn trong file APK ai cũng mở ra xem được, nên để ở Variables là đủ.
+      - name: Build APK
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::warning title=Thiếu cấu hình Supabase::Chưa đặt Variables SUPABASE_URL và SUPABASE_PUBLISHABLE_KEY. APK vẫn được tạo nhưng mở lên sẽ báo thiếu cấu hình."
+          fi
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+
+      # Đặt tên file theo số PR (hoặc tên nhánh khi merge) để biết APK thuộc PR nào.
+      - name: Name APK
+        id: apk
+        env:
+          LABEL: ${{ github.event_name == 'pull_request' && format('pr{0}', github.event.pull_request.number) || github.ref_name }}
+        run: |
+          name="gdg-cms-$LABEL-run$GITHUB_RUN_NUMBER.apk"
+          mv build/app/outputs/flutter-apk/app-release.apk "$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      # archive: false để tải về là file .apk luôn, không phải file zip.
+      - name: Upload APK
+        id: upload
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.apk.outputs.name }}
+          archive: false
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Show download link
+        env:
+          NAME: ${{ steps.apk.outputs.name }}
+          URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          {
+            echo "### 📱 APK để cài thử"
+            echo
+            echo "[Tải $NAME]($URL) (cần đăng nhập GitHub, link hết hạn sau 14 ngày)."
+            echo
+            echo "Trên máy đã có GDG CMS bản khác thì gỡ bản đó trước rồi mới cài."
+          } >> "$GITHUB_STEP_SUMMARY"

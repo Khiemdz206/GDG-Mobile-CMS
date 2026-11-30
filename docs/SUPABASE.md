@@ -18,6 +18,12 @@ Cấu trúc database nằm trong [supabase/migrations/](../supabase/migrations).
    - Khi dùng thật nên bật lại. Lúc đó đăng ký xong người dùng phải bấm link trong email rồi mới đăng nhập được.
 4. **Project Settings → API Keys**: copy **Project URL** và **Publishable key** (`sb_publishable_...`).
    **Không bao giờ** dùng secret key (`sb_secret_...`) hay `service_role` trong app: key đó bỏ qua mọi RLS.
+5. Cho CI build APK có sẵn cấu hình: trên GitHub vào **Settings → Secrets and variables → Actions → tab Variables → New repository variable**, tạo 2 biến:
+   - `SUPABASE_URL`: Project URL ở bước 4.
+   - `SUPABASE_PUBLISHABLE_KEY`: Publishable key ở bước 4.
+
+   Dùng tab **Variables** là đủ, vì publishable key vốn nằm trong file APK ai cũng mở ra xem được. Secret key thì không đặt ở đây hay bất cứ đâu trong repo.
+   Mong đợi: PR tiếp theo có file APK mở lên đăng nhập được (cách tải: [README](../README.md#3-cài-thử-app-của-một-pr)). Thiếu biến thì CI hiện cảnh báo vàng "Thiếu cấu hình Supabase".
 
 ## 2. Nối app với Supabase (mỗi thành viên làm trên máy mình)
 
