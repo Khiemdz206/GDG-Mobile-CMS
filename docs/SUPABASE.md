@@ -45,9 +45,21 @@ Quên bước 1–2 thì app hiện màn hình báo thiếu cấu hình thay vì
 | `profiles` | username, họ tên, role (`Member`/`Leader`/`Admin`) | Thành viên đã đăng nhập | Tự sửa họ tên của mình; role chỉ đổi trong Dashboard |
 | `events` | tiêu đề, mô tả, địa điểm, `start_at` | Thành viên đã đăng nhập | Leader/Admin |
 | `event_participants` | ai xác nhận tham gia sự kiện nào | Thành viên đã đăng nhập | Mỗi người tự thêm/xoá dòng của mình |
+| `memories` | ảnh ở tab Memories: người đăng, `image_path`, caption | Thành viên đã đăng nhập | Mỗi người đăng, sửa caption, xoá ảnh của mình; Leader/Admin xoá được mọi ảnh |
 
 - Hồ sơ được **tự tạo** khi đăng ký, nhờ trigger `on_auth_user_created`. Role mặc định là `Member`.
 - Email nằm ở Supabase Auth, không lặp lại trong `profiles`.
+- File ảnh Memories nằm ở **Storage**, bucket `memories` (không công khai, tối đa 5 MB mỗi ảnh). Tải ảnh lên đường dẫn `<id người đăng>/<tên file>`, rồi thêm dòng vào bảng `memories` với `image_path` là đường dẫn đó. Muốn hiện ảnh thì xin link tạm bằng `createSignedUrl`.
+
+**Thêm ảnh mẫu cho Memories** (để thử lưới ảnh khi chưa có chức năng đăng):
+
+1. **Storage → memories**: tạo thư mục có tên là id tài khoản của bạn (xem ở **Authentication → Users**), tải vài ảnh vào đó.
+2. SQL Editor, chạy với từng ảnh (thay id và tên file):
+
+   ```sql
+   insert into public.memories (user_id, image_path, caption)
+   values ('<id tài khoản>', '<id tài khoản>/anh1.jpg', 'Ảnh mẫu');
+   ```
 
 **Cấp quyền Leader cho một người**: SQL Editor, chạy
 
