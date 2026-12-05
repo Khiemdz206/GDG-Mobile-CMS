@@ -57,6 +57,8 @@ git commit -m "feat(explore): tìm thành viên theo tên"
 
 Trước `git add`, xem `git status`: **không bao giờ** được có `env.json`; `pubspec.lock` chỉ được đổi khi bạn thêm thư viện.
 
+**Dữ liệu giả** (khi issue ghi chưa nối Supabase): để trong một file riêng của tính năng, ví dụ `lib/features/memories/data/fake_memories.dart`, không viết thẳng trong widget. Khi nối Supabase chỉ cần thay file này bằng code đọc database, màn hình không phải sửa.
+
 **Bước 4: Kiểm tra giống CI.** CI chạy đúng 3 lệnh này, lệnh nào lỗi thì PR không merge được:
 
 ```bash
