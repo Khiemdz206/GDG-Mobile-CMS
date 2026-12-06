@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gdgocms/features/main/ui/profile/ui/profile_screen.dart';
 import 'package:gdgocms/features/main/ui/home/ui/homepage.dart';
+import 'package:gdgocms/features/memories/ui/memories_screen.dart';
 
 /// home_screen.dart
 /// Layer: Presentation
@@ -32,9 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Danh sách các trang nội dung chính thuộc Feature Main.
   final List<Widget> _pages = [
     const HomePage(),
-    const Center(
-      child: Text('Đây là trang Memories', style: TextStyle(fontSize: 24)),
-    ),
+    const MemoriesScreen(),
     const ProfileScreen(),
   ];
 

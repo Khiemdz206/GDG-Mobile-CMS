@@ -6,6 +6,7 @@ import 'package:gdgocms/core/theme/app_colors.dart';
 import 'package:gdgocms/core/theme/app_fonts.dart';
 import 'package:gdgocms/core/error/error_messages.dart';
 import 'package:gdgocms/core/network/auth_service.dart';
+import 'package:gdgocms/features/login/ui/forgot_password_dialog.dart';
 
 /// login_screen.dart
 /// Layer: Presentation
@@ -181,7 +182,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: TextButton(
-                            onPressed: () {},
+                            onPressed: () => showForgotPasswordDialog(context),
                             child: Text(
                               "Forgot Password?",
                               style: AppTextStyles.subtitle2.copyWith(
