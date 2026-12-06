@@ -7,7 +7,7 @@ App Flutter cho thành viên CLB: đăng ký/đăng nhập, xem lịch và sự 
 
 ## Tiến độ
 
-Cập nhật lần cuối: 29/11/2026. Ai làm xong một mục thì sửa bảng này trong cùng PR.
+Cập nhật lần cuối: 06/12/2026. Ai làm xong một mục thì sửa bảng này trong cùng PR.
 
 **Đã chạy được** (đã thử với Supabase thật):
 
@@ -24,10 +24,11 @@ Cập nhật lần cuối: 29/11/2026. Ai làm xong một mục thì sửa bản
 
 | Phần | Còn thiếu |
 |---|---|
-| Nút Teammates, Leaderboards, Tools ở trang chủ | Bấm chưa làm gì |
-| Tab Memories | Chỉ có chữ giữ chỗ |
+| Nút Teammates, Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
+| Tab Memories | Màn tạm, chưa có giao diện |
 | Chuông thông báo | Chưa làm |
-| Quên mật khẩu, đăng nhập Google | Nút chưa nối chức năng |
+| Quên mật khẩu | Bấm mở popup tạm, chưa gửi email |
+| Đăng nhập Google | Nút chưa nối chức năng |
 | Đổi ảnh đại diện, ảnh bìa | Chưa có nơi lưu ảnh |
 | Tham gia sự kiện | Database có bảng `event_participants`, app chưa có nút |
 | Màn chi tiết sự kiện | Mở thẳng bằng đường dẫn (không qua danh sách) bị lỗi |
@@ -142,13 +143,19 @@ lib/
 │   ├── network/                   # AuthService (đăng nhập), ProfileService (hồ sơ)
 │   ├── router/app_router.dart     # Danh sách route (go_router)
 │   ├── theme/                     # Màu, font chữ
+│   ├── widgets/                   # Widget dùng chung nhiều tính năng
 │   └── error/error_messages.dart  # Đổi lỗi Supabase/mạng thành câu tiếng Việt
 └── features/
-    ├── login/ui/             # Onboarding, đăng nhập, đăng ký
-    ├── main/ui/home/         # Khung chính 3 tab và trang chủ (lịch)
-    ├── main/ui/profile/      # Hồ sơ, sửa hồ sơ, đăng xuất
-    ├── events/data/          # Model Event và EventRepository (đọc bảng events)
-    ├── events/               # Danh sách, thẻ vuốt và chi tiết sự kiện
+    ├── login/ui/             # Onboarding, đăng nhập, đăng ký, quên mật khẩu
+    ├── main/ui/home/ui/      # Khung chính 3 tab và trang chủ (lịch)
+    ├── main/ui/profile/ui/   # Hồ sơ, sửa hồ sơ, đăng xuất
+    ├── events/data/          # Model Event, EventRepository, sự kiện giả
+    ├── events/ui/            # Danh sách, chi tiết, Meetings, form tạo/sửa sự kiện
+    ├── memories/             # Tab Memories: lưới ảnh, xem ảnh, đăng ảnh
+    ├── explore/              # Tìm thành viên (nút Teammates)
+    ├── leaderboards/         # Bảng xếp hạng
+    ├── tools/                # Sản phẩm của GDGoC-HUST
+    ├── settings/             # Cài đặt
     └── post/                 # Mới có khung, chưa dùng
 supabase/migrations/          # Cấu trúc database và quyền (RLS)
 web/                          # Khung để chạy app trên Chrome (chỉ dùng để xem thử)
@@ -156,6 +163,50 @@ test/                         # Test tự động (chạy bằng flutter test)
 ```
 
 Thư viện chính: `supabase_flutter` (đăng nhập, database), `go_router` (điều hướng), `table_calendar`, `flutter_svg`, `google_fonts`.
+
+### Code mới để ở đâu
+
+Mỗi tính năng là một thư mục trong `lib/features/`, bên trong chỉ có 2 phần:
+
+```
+lib/features/<tính năng>/
+├── data/          # dữ liệu giả (giai đoạn 1), sau này là model và code đọc Supabase
+└── ui/            # mỗi màn một file: <tên>_screen.dart
+    └── widgets/   # widget nhỏ chỉ tính năng này dùng
+```
+
+- Tên file tiếng Anh, chữ thường, nối bằng `_`, ví dụ `explore_screen.dart`.
+- File màn dài quá khoảng 300 dòng thì tách bớt phần ra `ui/widgets/`.
+- Màu và chữ lấy từ `lib/core/theme/`, không tự viết mã màu mới.
+- Ảnh mẫu để thẳng trong `assets/images/`. Thư mục con sẽ không được app đọc.
+- Đừng tạo thư mục `model/`, `providers/`, `domain/`, `presentation/` mới. Một số thư mục rỗng tên như vậy là từ trước, không làm theo.
+
+### File của từng issue
+
+File màn và route đã tạo sẵn, đang hiện chữ "Đang làm ở issue #...". Bạn chỉ sửa file của mình, cộng thêm route của mình trong `app_router.dart` nếu cần.
+
+| Issue | Người | File của bạn | File có sẵn cần sửa |
+|---|---|---|---|
+| #4 Trang chủ | Tuấn | `main/ui/home/ui/widgets/day_events_list.dart` | `main/ui/home/ui/homepage.dart` |
+| #5 Màn Meeting | Lâm | `events/ui/meetings_screen.dart` | Xong thì đổi route `/events` sang màn này, xoá `events/ui/upcoming_events_screen.dart` |
+| #6 Meeting Information | Quyền | `events/ui/event_detail_screen.dart` | |
+| #7 Explore | Mạnh | `explore/ui/explore_screen.dart` | |
+| #8 Profile | Kiên | `main/ui/profile/ui/profile_screen.dart`, widget con trong `main/ui/profile/ui/widgets/` | |
+| #9 Quên mật khẩu | Huy | `login/ui/forgot_password_dialog.dart` | |
+| #10 Lưới Memories | Minh | `memories/ui/memories_screen.dart` | |
+| #11 Xem ảnh, cảm xúc | Minh | `memories/ui/memory_detail_screen.dart` | |
+| #11 Bình luận | Quyền | `memories/ui/widgets/comment_section.dart` | |
+| #12 Dark mode | Huy | `core/theme/` | `main.dart` |
+| #13 Tạo sự kiện | Tuấn | `events/ui/event_form_screen.dart` | |
+| #13 Sửa, xoá sự kiện | Lâm | Dùng lại `events/ui/event_form_screen.dart` sau khi phần tạo đã merge | |
+| #18 Đăng ảnh | Kiên | `memories/ui/post_memory_screen.dart` | |
+| #20 Leaderboards | Mạnh | `leaderboards/ui/leaderboards_screen.dart` | |
+| #21 Tools | Mạnh | `tools/ui/tools_screen.dart` | |
+| #22 Settings | Mạnh | `settings/ui/settings_screen.dart` | |
+
+Đường dẫn trên tính từ `lib/features/` (riêng `core/` và `main.dart` tính từ `lib/`).
+
+**Dữ liệu giả dùng chung**: sự kiện ở `events/data/fake_events.dart` (#4, #5, #6, #13), ảnh ở `memories/data/fake_memories.dart` (#10, #11, #18). Cần thêm mục thì thêm vào đó. Cần thêm trường cho `Event` hoặc `Memory` thì báo nhóm trước, mỗi lần một người sửa.
 
 ## 5. Viết test
 

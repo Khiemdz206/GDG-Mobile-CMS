@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:gdgocms/features/events/upcommingevents.dart';
+import 'package:gdgocms/features/events/ui/event_detail_screen.dart';
+import 'package:gdgocms/features/events/ui/event_form_screen.dart';
+import 'package:gdgocms/features/events/ui/upcoming_events_screen.dart';
+import 'package:gdgocms/features/explore/ui/explore_screen.dart';
+import 'package:gdgocms/features/leaderboards/ui/leaderboards_screen.dart';
+import 'package:gdgocms/features/memories/ui/memory_detail_screen.dart';
+import 'package:gdgocms/features/memories/ui/post_memory_screen.dart';
+import 'package:gdgocms/features/settings/ui/settings_screen.dart';
+import 'package:gdgocms/features/tools/ui/tools_screen.dart';
 import 'package:gdgocms/features/login/ui/login_screen.dart';
 import 'package:gdgocms/features/login/ui/onboarding_screen.dart';
 import 'package:gdgocms/features/login/ui/register_screen.dart';
@@ -13,6 +21,13 @@ class AppRoutes {
   static const String home = '/home';
   static const String events = '/events';
   static const String eventDetail = '/events/detail';
+  static const String eventCreate = '/events/new';
+  static const String explore = '/explore';
+  static const String leaderboards = '/leaderboards';
+  static const String tools = '/tools';
+  static const String settings = '/settings';
+  static const String memoryDetail = '/memories/detail';
+  static const String postMemory = '/memories/new';
 }
 
 class AppRouter {
@@ -61,6 +76,34 @@ class AppRouter {
                   },
             );
           },
+        ),
+        GoRoute(
+          path: AppRoutes.eventCreate,
+          builder: (context, state) => const EventFormScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.explore,
+          builder: (context, state) => const ExploreScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.leaderboards,
+          builder: (context, state) => const LeaderboardsScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.tools,
+          builder: (context, state) => const ToolsScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.settings,
+          builder: (context, state) => const SettingsScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.memoryDetail,
+          builder: (context, state) => const MemoryDetailScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.postMemory,
+          builder: (context, state) => const PostMemoryScreen(),
         ),
       ],
     );

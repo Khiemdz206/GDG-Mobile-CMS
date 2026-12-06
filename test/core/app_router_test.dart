@@ -1,5 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gdgocms/core/router/app_router.dart';
+import 'package:gdgocms/core/widgets/coming_soon.dart';
 
 void main() {
   test('mở app ở đúng route được truyền vào', () {
@@ -17,7 +19,34 @@ void main() {
       AppRoutes.home,
       AppRoutes.events,
       AppRoutes.eventDetail,
+      AppRoutes.eventCreate,
+      AppRoutes.explore,
+      AppRoutes.leaderboards,
+      AppRoutes.tools,
+      AppRoutes.settings,
+      AppRoutes.memoryDetail,
+      AppRoutes.postMemory,
     ];
     expect(paths.toSet(), hasLength(paths.length));
   });
+
+  const newScreens = [
+    AppRoutes.eventCreate,
+    AppRoutes.explore,
+    AppRoutes.leaderboards,
+    AppRoutes.tools,
+    AppRoutes.settings,
+    AppRoutes.memoryDetail,
+    AppRoutes.postMemory,
+  ];
+  for (final path in newScreens) {
+    testWidgets('route $path mở được màn của nó', (tester) async {
+      final router = AppRouter.createRouter(initialLocation: path);
+      addTearDown(router.dispose);
+
+      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+
+      expect(find.byType(ComingSoon), findsOneWidget);
+    });
+  }
 }
