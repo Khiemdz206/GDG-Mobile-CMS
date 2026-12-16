@@ -52,6 +52,22 @@ class AuthService {
     );
   }
 
+  /// Gửi email chứa liên kết đặt lại mật khẩu cho người dùng qua Supabase Auth.
+  Future<void> resetPasswordForEmail(
+    String email, {
+    String? redirectTo = 'gdgcms://reset-password',
+  }) async {
+    await _supabase.auth.resetPasswordForEmail(
+      email.trim(),
+      redirectTo: redirectTo,
+    );
+  }
+
+  /// Cập nhật mật khẩu mới cho tài khoản.
+  Future<void> updatePassword(String newPassword) async {
+    await _supabase.auth.updateUser(UserAttributes(password: newPassword));
+  }
+
   /// Đăng xuất. Nếu không báo được cho server (mất mạng),
   /// vẫn xoá phiên trên máy để người dùng không bị kẹt trong trạng thái đăng nhập.
   Future<void> logout() async {

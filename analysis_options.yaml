@@ -30,3 +30,9 @@ linter:
 dart_code_metrics:
   extends:
     - recommended
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
