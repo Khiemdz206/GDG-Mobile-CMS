@@ -33,6 +33,7 @@ Cập nhật lần cuối: 06/12/2026. Ai làm xong một mục thì sửa bản
 | Tham gia sự kiện | Database có bảng `event_participants`, app chưa có nút |
 | Màn chi tiết sự kiện | Mở thẳng bằng đường dẫn (không qua danh sách) bị lỗi |
 | Quên mật khẩu | Chưa có templates riêng cho letter khi gửi email |
+| Theme sáng / tối | Đã có biến bool, có UI theme, chưa có nút điều khiển|
 
 **Chưa làm:**
 
