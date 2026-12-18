@@ -170,6 +170,7 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
                   fontSize: 14,
                 ),
                 decoration: InputDecoration(
+                  fillColor: const Color(0xFFF5F5F5),
                   hintText: 'Enter your email.',
                   hintStyle: AppTextStyles.subtitle1.copyWith(
                     color: const Color(0xFFA0A0A0),

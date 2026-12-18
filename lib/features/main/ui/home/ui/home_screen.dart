@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:gdgocms/core/theme/app_theme.dart';
+import 'package:gdgocms/core/theme/app_colors.dart';
 import 'package:gdgocms/features/main/ui/profile/ui/profile_screen.dart';
 import 'package:gdgocms/features/main/ui/home/ui/homepage.dart';
 import 'package:gdgocms/features/memories/ui/memories_screen.dart';
@@ -71,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: isDarkModeNotifier.value ? AppColors.black : Colors.white,
 
       /// Sử dụng [PageView] để cho phép người dùng vuốt ngang giữa các tính năng.
       body: PageView(

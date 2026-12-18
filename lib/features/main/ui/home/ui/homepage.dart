@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gdgocms/core/router/app_router.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:gdgocms/core/theme/app_theme.dart' show isDarkModeNotifier;
+import 'package:gdgocms/core/theme/app_colors.dart';
 
 /// homepage.dart
 /// Layer: Presentation
@@ -36,182 +38,189 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        centerTitle: true,
+      return ValueListenableBuilder<bool>(
+      valueListenable: isDarkModeNotifier,
+      builder: (context, isDarkMode, child) {
+        return Scaffold(
+          appBar: AppBar(
+            backgroundColor: Colors.white,
+            elevation: 0,
+            centerTitle: true,
 
-        /// Logo đóng vai trò là nút reset hoặc chuyển đổi nhanh về [HomeScreen].
-        title: GestureDetector(
-          onTap: () {
-            context.go(AppRoutes.home);
-          },
-          child: Padding(
-            padding: const EdgeInsets.only(top: 10.0),
-            child: Image.asset('assets/images/gdgsc_new.png', height: 30),
-          ),
-        ),
-        actions: [
-          /// Khu vực thông báo với Badge số lượng tin nhắn chưa đọc.
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              IconButton(
-                icon: const Icon(
-                  Icons.notifications_outlined,
-                  color: Colors.black,
-                  size: 28,
-                ),
-                onPressed: () {
-                  // TODO: Xử lý mở màn hình thông báo.
-                },
+            /// Logo đóng vai trò là nút reset hoặc chuyển đổi nhanh về [HomeScreen].
+            title: GestureDetector(
+              onTap: () {
+                context.go(AppRoutes.home);
+              },
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10.0),
+                child: Image.asset('assets/images/gdgsc_new.png', height: 30),
               ),
-              Positioned(
-                top: 10,
-                right: 10,
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: const BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Text(
-                    '1',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
+            ),
+            actions: [
+
+              /// Khu vực thông báo với Badge số lượng tin nhắn chưa đọc.
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  IconButton(
+                    icon: const Icon(
+                      Icons.notifications_outlined,
+                      color: Colors.black,
+                      size: 28,
                     ),
+                    onPressed: () {
+                      // TODO: Xử lý mở màn hình thông báo.
+                    },
                   ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.only(
-          left: 20,
-          right: 20,
-          top: 10,
-          bottom: 100,
-        ),
-        child: Column(
-          children: [
-            /// [Calendar Section]
-            /// Hiển thị lịch để người dùng theo dõi và chọn ngày xem sự kiện.
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
-                    blurRadius: 10,
-                    offset: const Offset(1, 5),
+                  Positioned(
+                    top: 10,
+                    right: 10,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: const BoxDecoration(
+                        color: Colors.red,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Text(
+                        '1',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
-              padding: const EdgeInsets.only(bottom: 10),
-              child: TableCalendar<Color>(
-                firstDay: DateTime.utc(2020, 1, 1),
-                lastDay: DateTime.utc(2030, 12, 31),
-                focusedDay: _focusDay,
-                startingDayOfWeek: StartingDayOfWeek.monday,
-                selectedDayPredicate: (day) => isSameDay(_selectDay, day),
-                onDaySelected: (selectedDay, focusedDay) {
-                  // Cập nhật ngày được chọn và làm mới UI.
-                  setState(() {
-                    _selectDay = selectedDay;
-                    _focusDay = focusedDay;
-                  });
-                },
-                headerStyle: const HeaderStyle(
-                  formatButtonVisible: false,
-                  titleCentered: true,
-                  leftChevronIcon: Icon(Icons.arrow_back_ios, size: 16),
-                  rightChevronIcon: Icon(Icons.arrow_forward_ios, size: 16),
-                ),
-                daysOfWeekStyle: const DaysOfWeekStyle(
-                  weekendStyle: TextStyle(
-                    color: Colors.blue,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  weekdayStyle: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                calendarStyle: CalendarStyle(
-                  defaultTextStyle: const TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  outsideTextStyle: TextStyle(
-                    color: Colors.grey,
-                    fontWeight: FontWeight.normal,
-                  ),
-                  weekendTextStyle: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  todayDecoration: const BoxDecoration(
-                    color: Colors.blue,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 30),
+              const SizedBox(width: 8),
+            ],
+          ),
 
-            /// [Menu Grid Section]
-            /// Hệ thống phím tắt nhanh dẫn đến các tính năng quan trọng.
-            Row(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+              left: 20,
+              right: 20,
+              top: 10,
+              bottom: 100,
+            ),
+            child: Column(
               children: [
-                Expanded(
-                  child: _buildMenuButton(
-                    'assets/images/calender.png',
-                    'Events',
-                    'Check out the tech sharing,\n meetings schedule',
-                    () => context.push(AppRoutes.events),
+
+                /// [Calendar Section]
+                /// Hiển thị lịch để người dùng theo dõi và chọn ngày xem sự kiện.
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 10,
+                        offset: const Offset(1, 5),
+                      ),
+                    ],
+                  ),
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: TableCalendar<Color>(
+                    firstDay: DateTime.utc(2020, 1, 1),
+                    lastDay: DateTime.utc(2030, 12, 31),
+                    focusedDay: _focusDay,
+                    startingDayOfWeek: StartingDayOfWeek.monday,
+                    selectedDayPredicate: (day) => isSameDay(_selectDay, day),
+                    onDaySelected: (selectedDay, focusedDay) {
+                      // Cập nhật ngày được chọn và làm mới UI.
+                      setState(() {
+                        _selectDay = selectedDay;
+                        _focusDay = focusedDay;
+                      });
+                    },
+                    headerStyle: const HeaderStyle(
+                      formatButtonVisible: false,
+                      titleCentered: true,
+                      leftChevronIcon: Icon(Icons.arrow_back_ios, size: 16),
+                      rightChevronIcon: Icon(Icons.arrow_forward_ios, size: 16),
+                    ),
+                    daysOfWeekStyle: const DaysOfWeekStyle(
+                      weekendStyle: TextStyle(
+                        color: Colors.blue,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      weekdayStyle: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    calendarStyle: CalendarStyle(
+                      defaultTextStyle: const TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      outsideTextStyle: TextStyle(
+                        color: Colors.grey,
+                        fontWeight: FontWeight.normal,
+                      ),
+                      weekendTextStyle: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      todayDecoration: const BoxDecoration(
+                        color: Colors.blue,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 15),
-                Expanded(
-                  child: _buildMenuButton(
-                    'assets/images/teamwork.png',
-                    'Teammates',
-                    'Find Teammates to join \nthe competition',
-                    () => context.push(AppRoutes.explore),
-                  ),
+                const SizedBox(height: 30),
+
+                /// [Menu Grid Section]
+                /// Hệ thống phím tắt nhanh dẫn đến các tính năng quan trọng.
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildMenuButton(
+                        'assets/images/calender.png',
+                        'Events',
+                        'Check out the tech sharing,\n meetings schedule',
+                            () => context.push(AppRoutes.events),
+                      ),
+                    ),
+                    const SizedBox(width: 15),
+                    Expanded(
+                      child: _buildMenuButton(
+                        'assets/images/teamwork.png',
+                        'Teammates',
+                        'Find Teammates to join \nthe competition',
+                            () => context.push(AppRoutes.explore),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 15),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _buildMenuButton(
+                        'assets/images/podium.png',
+                        'Leaderboards',
+                        'Active club member\nranking',
+                            () => context.push(AppRoutes.leaderboards),
+                      ),
+                    ),
+                    const SizedBox(width: 15),
+                    Expanded(
+                      child: _buildMenuButton(
+                        'assets/images/setting.png',
+                        'Tools',
+                        'Some other products\nof GDG',
+                            () => context.push(AppRoutes.tools),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 15),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildMenuButton(
-                    'assets/images/podium.png',
-                    'Leaderboards',
-                    'Active club member\nranking',
-                    () => context.push(AppRoutes.leaderboards),
-                  ),
-                ),
-                const SizedBox(width: 15),
-                Expanded(
-                  child: _buildMenuButton(
-                    'assets/images/setting.png',
-                    'Tools',
-                    'Some other products\nof GDG',
-                    () => context.push(AppRoutes.tools),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 
@@ -254,10 +263,12 @@ class _HomePageState extends State<HomePage> {
 
           Text(
             title,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
+            style: TextStyle(
+              fontWeight: isDarkModeNotifier.value ? null : FontWeight.bold,
+              decoration: isDarkModeNotifier.value ? TextDecoration.underline : null,
+              decorationColor: isDarkModeNotifier.value ? Colors.white : Colors.transparent,
               fontSize: 14,
-              color: Colors.black,
+              color: isDarkModeNotifier.value ? Colors.white : Colors.black,
             ),
           ),
 
@@ -267,9 +278,9 @@ class _HomePageState extends State<HomePage> {
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
-              color: Colors.grey,
+              color: isDarkModeNotifier.value ? Colors.white : AppColors.grey,
               height: 1.3,
             ),
           ),
