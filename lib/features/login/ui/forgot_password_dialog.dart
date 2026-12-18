@@ -76,9 +76,7 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'Email sent! Please check you email.',
-          ),
+          content: Text('Email sent! Please check you email.'),
           backgroundColor: AppColors.primary,
         ),
       );
