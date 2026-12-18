@@ -14,7 +14,7 @@ import 'package:gdgocms/core/theme/app_fonts.dart';
 /// Quản lý vòng đời khởi tạo và cấu hình [MaterialApp].
 
 /// Hàm khởi chạy ứng dụng [main].
-///
+/// flutter run -d chrome --dart-define-from-file=env.json
 /// Thực hiện các tác vụ chuẩn bị:
 /// 1. Khởi tạo binding cho Flutter Framework.
 /// 2. Đọc cấu hình và kết nối Supabase (SDK tự khôi phục phiên đăng nhập đã lưu).
