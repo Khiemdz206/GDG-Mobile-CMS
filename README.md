@@ -19,6 +19,7 @@ Cập nhật lần cuối: 06/12/2026. Ai làm xong một mục thì sửa bản
 | Trang chủ | Lịch tháng, 4 nút chức năng |
 | Hồ sơ | Xem, sửa họ tên, hiện role |
 | Danh sách sự kiện sắp tới | Đọc bảng `events`, dạng thẻ vuốt |
+| Quên mật khẩu | Đã hoàn thiện phần UI + gửi email từ Supabase|
 
 **Có giao diện, chưa có chức năng:**
 
@@ -27,7 +28,7 @@ Cập nhật lần cuối: 06/12/2026. Ai làm xong một mục thì sửa bản
 | Nút Teammates, Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
 | Tab Memories | Màn tạm, chưa có giao diện |
 | Chuông thông báo | Chưa làm |
-| Quên mật khẩu | Bấm mở popup tạm, chưa gửi email |
+| Quên mật khẩu | Chưa chắc chắn phần đổi mật khẩu |
 | Đăng nhập Google | Nút chưa nối chức năng |
 | Đổi ảnh đại diện, ảnh bìa | Chưa có nơi lưu ảnh |
 | Tham gia sự kiện | Database có bảng `event_participants`, app chưa có nút |
