@@ -7,6 +7,7 @@ import 'package:gdgocms/core/network/profile_service.dart';
 import 'package:gdgocms/core/router/app_router.dart';
 import 'package:gdgocms/core/theme/app_colors.dart';
 import 'package:gdgocms/core/theme/app_fonts.dart';
+import 'package:gdgocms/core/theme/app_theme.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -110,9 +111,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       controller: firstNameController,
                       decoration: const InputDecoration(
                         labelText: 'First Name',
+                        labelStyle: TextStyle(color: AppColors.grey),
+                        filled: true,
+                        fillColor: Colors.white,
                         border: border,
                         enabledBorder: border,
                         focusedBorder: border,
+                        disabledBorder: border,
+                        errorBorder: border,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -120,9 +126,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       controller: lastNameController,
                       decoration: const InputDecoration(
                         labelText: 'Last Name',
+                        labelStyle: TextStyle(color: AppColors.grey),
+                        filled: true,
+                        fillColor: Colors.white,
                         border: border,
                         enabledBorder: border,
                         focusedBorder: border,
+                        disabledBorder: border,
+                        errorBorder: border,
                       ),
                     ),
                     if (dialogError != null) ...[
@@ -267,14 +278,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final double screenHeight = MediaQuery.of(context).size.height;
-
+    final bool isDarkMode = isDarkModeNotifier.value;
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: isDarkMode ? AppColors.black : AppColors.white,
       appBar: AppBar(
         title: const Text("Thông tin thành viên"),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: Colors.transparent,
+        backgroundColor: Colors.white,
         foregroundColor: Colors.black,
       ),
       body: SafeArea(
@@ -443,11 +454,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           Text(
             _displayName(),
-            style: AppTextStyles.h3.copyWith(color: Colors.black),
+            style: AppTextStyles.h3.copyWith(color: isDarkModeNotifier.value ? AppColors.white : Colors.black),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 4),
-          Text(_username(), style: AppTextStyles.subtitle2),
+          const SizedBox(height: 3),
+          Text(_username(),
+              style: AppTextStyles.subtitle2.copyWith(
+                color: isDarkModeNotifier.value ? AppColors.white70 : AppColors.grey,
+                fontSize: 14,
+              )
+          ),
           const SizedBox(height: 10),
           _buildRoleBadge(),
         ],
@@ -528,6 +544,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: OutlinedButton.icon(
               onPressed: _isSaving ? null : () => _handleLogout(context),
               style: OutlinedButton.styleFrom(
+                backgroundColor: Colors.white,
                 side: const BorderSide(color: AppColors.red),
                 shape: const StadiumBorder(),
               ),

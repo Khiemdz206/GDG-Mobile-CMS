@@ -14,6 +14,7 @@ class AppColors {
   /// [primary] - Màu xanh thương hiệu chủ đạo (HUST Green).
   /// Sử dụng cho các thành phần chính như: Appbar, Primary Buttons, Active States.
   static const Color primary = Color(0xFF00A050); // R:0, G:160, B:80
+  static const Color darkprimary = Color(0xFF108A36);
 
   /// Nhóm màu phụ (Secondary Colors)
   /// Thường dùng cho các minh họa (Illustrations), Icon trong màn hình Onboarding hoặc trạng thái thông báo.
@@ -21,6 +22,7 @@ class AppColors {
   static const Color red = Color(0xFFFE2B25); // R:254, G:43, B:37
   static const Color yellow = Color(0xFFFFB900); // R:255, G:185, B:0
 
+  static const Color skyblue = Color(0xFFBFE8FA);
   /// Nhóm màu trung tính (Neutral Colors)
   /// [grey]: Sử dụng cho văn bản phụ (Secondary Text) hoặc nhãn (Labels).
   static const Color grey = Color(0xFF666C73); // R:102, G:108, B:115
@@ -35,4 +37,8 @@ class AppColors {
   /// [white] - Màu trắng chuẩn hệ thống.
   /// Dùng làm nền cho Scaffold hoặc nền của các Card UI.
   static const Color white = Colors.white;
+  static const Color white70 = Colors.white70;
+
+  /// [black] - Màu đen chuẩn hệ thống chế độ tối
+  static const Color black = Color(0xFF424242);
 }

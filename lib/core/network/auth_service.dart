@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 /// auth_service.dart
 /// Layer: Core
@@ -50,6 +51,25 @@ class AuthService {
       email: email.trim(),
       password: password,
     );
+  }
+
+  /// Gửi email chứa liên kết đặt lại mật khẩu cho người dùng qua Supabase Auth.
+  Future<void> resetPasswordForEmail(String email, {String? redirectTo}) async {
+    final effectiveRedirectTo =
+        redirectTo ??
+        (kIsWeb
+            ? '${Uri.base.origin}/#/reset-password'
+            : 'gdgcms://reset-password');
+
+    await _supabase.auth.resetPasswordForEmail(
+      email.trim(),
+      redirectTo: effectiveRedirectTo,
+    );
+  }
+
+  /// Cập nhật mật khẩu mới cho tài khoản.
+  Future<void> updatePassword(String newPassword) async {
+    await _supabase.auth.updateUser(UserAttributes(password: newPassword));
   }
 
   /// Đăng xuất. Nếu không báo được cho server (mất mạng),
