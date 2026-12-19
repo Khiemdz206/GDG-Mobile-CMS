@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gdgocms/core/router/app_router.dart';
 import 'package:gdgocms/core/widgets/coming_soon.dart';
+import 'package:gdgocms/features/explore/ui/explore_screen.dart';
 
 void main() {
   test('mở app ở đúng route được truyền vào', () {
@@ -32,7 +33,6 @@ void main() {
 
   const newScreens = [
     AppRoutes.eventCreate,
-    AppRoutes.explore,
     AppRoutes.leaderboards,
     AppRoutes.tools,
     AppRoutes.settings,
@@ -49,4 +49,13 @@ void main() {
       expect(find.byType(ComingSoon), findsOneWidget);
     });
   }
+
+  testWidgets('route /explore mở được ExploreScreen', (tester) async {
+    final router = AppRouter.createRouter(initialLocation: AppRoutes.explore);
+    addTearDown(router.dispose);
+
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+
+    expect(find.byType(ExploreScreen), findsOneWidget);
+  });
 }
