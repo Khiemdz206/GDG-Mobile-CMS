@@ -47,10 +47,10 @@ class MemberCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: (textTheme.bodyLarge ?? const TextStyle())
                             .copyWith(
-                          color: Colors.black,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
-                        ),
+                              color: Colors.black,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15,
+                            ),
                       ),
                       const SizedBox(height: 2),
                       Text(

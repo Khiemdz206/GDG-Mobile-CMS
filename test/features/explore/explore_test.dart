@@ -6,10 +6,16 @@ import 'package:gdgocms/features/explore/ui/explore_screen.dart';
 
 void main() {
   group('filterMembers', () {
-    test('trả về toàn bộ danh sách khi từ khóa rỗng hoặc chỉ có khoảng trắng', () {
-      expect(filterMembers(fakeMembers, ''), hasLength(fakeMembers.length));
-      expect(filterMembers(fakeMembers, '   '), hasLength(fakeMembers.length));
-    });
+    test(
+      'trả về toàn bộ danh sách khi từ khóa rỗng hoặc chỉ có khoảng trắng',
+      () {
+        expect(filterMembers(fakeMembers, ''), hasLength(fakeMembers.length));
+        expect(
+          filterMembers(fakeMembers, '   '),
+          hasLength(fakeMembers.length),
+        );
+      },
+    );
 
     test('tìm được theo tên không phân biệt hoa thường', () {
       final results = filterMembers(fakeMembers, 'manh cuong');
@@ -22,7 +28,10 @@ void main() {
     });
 
     test('tìm được theo email', () {
-      final results = filterMembers(fakeMembers, 'quanghuy.operation@gmail.com');
+      final results = filterMembers(
+        fakeMembers,
+        'quanghuy.operation@gmail.com',
+      );
       expect(results.map((m) => m.id), ['fake-member-3']);
     });
 
@@ -61,8 +70,8 @@ void main() {
 
   group('ExploreScreen widget', () {
     testWidgets('hiển thị danh sách và lọc theo từ khóa tìm kiếm', (
-        tester,
-        ) async {
+      tester,
+    ) async {
       await tester.pumpWidget(const MaterialApp(home: ExploreScreen()));
 
       expect(find.text('Explore'), findsOneWidget);
@@ -82,8 +91,8 @@ void main() {
     });
 
     testWidgets('hiển thị thông báo rõ khi danh sách thành viên rỗng', (
-        tester,
-        ) async {
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(home: ExploreScreen(members: [])),
       );

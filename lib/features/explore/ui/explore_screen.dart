@@ -93,13 +93,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 prefixIcon: const Icon(Icons.search, color: AppColors.grey),
                 suffixIcon: _query.isNotEmpty
                     ? IconButton(
-                  onPressed: _clearSearch,
-                  icon: const Icon(
-                    Icons.close,
-                    color: AppColors.grey,
-                    size: 20,
-                  ),
-                )
+                        onPressed: _clearSearch,
+                        icon: const Icon(
+                          Icons.close,
+                          color: AppColors.grey,
+                          size: 20,
+                        ),
+                      )
                     : null,
                 filled: true,
                 fillColor: AppColors.white,
@@ -128,17 +128,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Expanded(
             child: visibleMembers.isEmpty
                 ? _EmptyState(
-              hasSourceMembers: widget.members.isNotEmpty,
-              query: _query.trim(),
-            )
+                    hasSourceMembers: widget.members.isNotEmpty,
+                    query: _query.trim(),
+                  )
                 : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              itemCount: visibleMembers.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 14),
-              itemBuilder: (context, index) {
-                return MemberCard(member: visibleMembers[index]);
-              },
-            ),
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                    itemCount: visibleMembers.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: 14),
+                    itemBuilder: (context, index) {
+                      return MemberCard(member: visibleMembers[index]);
+                    },
+                  ),
           ),
         ],
       ),
