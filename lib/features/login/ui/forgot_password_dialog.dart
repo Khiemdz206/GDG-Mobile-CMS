@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:gdgocms/core/router/app_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gdgocms/core/error/error_messages.dart';
@@ -27,34 +26,8 @@ class ForgotPasswordDialog extends StatefulWidget {
 class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
   final _emailController = TextEditingController();
   final _authService = AuthService();
-  StreamSubscription<AuthState>? _authSubscription;
-
   bool _isLoading = false;
   String? _errorMessage;
-
-  @override
-  void initState() {
-    super.initState();
-    // Lắng nghe sự kiện xác thực từ Supabase khi bấm link reset password trong Gmail
-    _authSubscription = Supabase.instance.client.auth.onAuthStateChange.listen((
-      data,
-    ) {
-      if (data.event == AuthChangeEvent.passwordRecovery) {
-        if (!mounted) return;
-        Navigator.of(context).pop(); // Đóng dialog nếu đang mở
-        context.go(
-          AppRoutes.resetPassword,
-        ); // Chuyển sang màn hình đặt lại mật khẩu
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _authSubscription?.cancel();
-    _emailController.dispose();
-    super.dispose();
-  }
 
   Future<void> _handleResetPassword() async {
     final email = _emailController.text.trim();
@@ -76,7 +49,7 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Email sent! Please check you email.'),
+          content: Text('Email sent! Please check your email.'),
           backgroundColor: AppColors.primary,
         ),
       );
@@ -125,7 +98,7 @@ class _ForgotPasswordDialogState extends State<ForgotPasswordDialog> {
 
               // Tiêu đề
               Text(
-                'Forget password?',
+                'Forgot password?',
                 style: AppTextStyles.h3Variant.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
@@ -268,17 +241,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
     // 1. Validate dữ liệu đầu vào trên máy
     if (password.isEmpty || confirmPassword.isEmpty) {
-      setState(() => _errorMessage = 'Vui lòng nhập đầy đủ các trường.');
+      setState(() => _errorMessage = 'Please fill in all fields.');
       return;
     }
 
     if (password.length < 6) {
-      setState(() => _errorMessage = 'Mật khẩu phải có ít nhất 6 ký tự.');
+      setState(() => _errorMessage = 'Your password must have at least 6 characters.');
       return;
     }
 
     if (password != confirmPassword) {
-      setState(() => _errorMessage = 'Mật khẩu xác nhận không khớp.');
+      setState(() => _errorMessage = 'Incorrect password.');
       return;
     }
 
@@ -294,7 +267,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Đặt lại mật khẩu thành công! Vui lòng đăng nhập lại.'),
+          content: Text('Sucessfully updated password!'),
           backgroundColor: AppColors.primary,
         ),
       );
@@ -394,7 +367,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 controller: _confirmPasswordController,
                 obscureText: !_isConfirmPasswordVisible,
                 decoration: InputDecoration(
-                  labelText: 'Comfirm new password.',
+                  labelText: 'Confirm new password.',
                   hintText: 'Re-enter new password',
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
