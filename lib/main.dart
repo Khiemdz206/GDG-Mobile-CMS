@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
-import 'package:gdgocms/core/network/auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:gdgocms/core/config/app_config.dart';
 import 'package:gdgocms/core/router/app_router.dart';
@@ -17,6 +16,7 @@ import 'package:gdgocms/core/theme/app_fonts.dart';
 
 /// Hàm khởi chạy ứng dụng [main].
 /// Thực hiện các tác vụ chuẩn bị:
+/// -----
 /// 1. Khởi tạo binding cho Flutter Framework.
 /// 2. Đọc cấu hình và kết nối Supabase (SDK tự khôi phục phiên đăng nhập đã lưu).
 /// 3. Quyết định route khởi đầu dựa trên trạng thái đăng nhập.
@@ -70,7 +70,6 @@ class _ConfigErrorApp extends StatelessWidget {
 }
 
 /// [CMSApp] là Widget gốc cấu hình toàn bộ ứng dụng.
-///
 /// Tại đây thiết lập:
 /// - [ThemeData]: Định nghĩa Style Guide (Màu sắc, Font chữ, Button Style).
 /// - [initialLocation]: Xác định route hiển thị đầu tiên sau khi Splash kết thúc.
