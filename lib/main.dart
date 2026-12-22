@@ -87,7 +87,6 @@ class CMSApp extends StatefulWidget {
 
 class _CMSAppState extends State<CMSApp> {
   late final GoRouter _router;
-  final _authService = AuthService();
   StreamSubscription<AuthState>? _authSub;
 
   @override

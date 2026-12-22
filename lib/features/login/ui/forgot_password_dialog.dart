@@ -246,7 +246,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     }
 
     if (password.length < 6) {
-      setState(() => _errorMessage = 'Your password must have at least 6 characters.');
+      setState(
+        () => _errorMessage = 'Your password must have at least 6 characters.',
+      );
       return;
     }
 
