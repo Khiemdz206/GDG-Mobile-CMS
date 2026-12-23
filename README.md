@@ -17,15 +17,16 @@ Cập nhật lần cuối: 06/12/2026. Ai làm xong một mục thì sửa bản
 | Đăng ký, đăng nhập, đăng xuất | Bằng email, báo lỗi tiếng Việt |
 | Giữ đăng nhập | Mở lại app vào thẳng Home |
 | Trang chủ | Lịch tháng, 4 nút chức năng |
-| Hồ sơ | Xem, sửa họ tên, hiện role |
+| Hồ sơ | Giao diện mới theo Figma (ảnh bìa, avatar, Display name, Username, Team — giai đoạn 1 dùng dữ liệu giả, chưa nối Supabase) |
 | Danh sách sự kiện sắp tới | Đọc bảng `events`, dạng thẻ vuốt |
 
 **Có giao diện, chưa có chức năng:**
 
 | Phần | Còn thiếu |
 |---|---|
-| Nút Teammates, Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
-| Tab Memories | Đã có lưới ảnh 3 cột với dữ liệu giả, chưa nối Supabase và chưa có đăng/xem chi tiết ảnh |
+| Màn Explore (Teammates) | Đang dùng dữ liệu giả, chưa nối Supabase |
+| Nút Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
+| Tab Memories | Đã có lưới ảnh 3 cột (#10) và màn đăng ảnh `/memories/new` (#18) với dữ liệu giả; chưa nối Supabase Storage, chưa có màn xem chi tiết ảnh |
 | Chuông thông báo | Chưa làm |
 | Quên mật khẩu | Bấm mở popup tạm, chưa gửi email |
 | Đăng nhập Google | Nút chưa nối chức năng |
