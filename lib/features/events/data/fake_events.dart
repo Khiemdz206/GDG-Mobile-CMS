@@ -58,4 +58,35 @@ final List<Event> fakeEvents = [
     authorName: 'Ban chủ nhiệm',
     participantCount: 6,
   ),
+  Event(
+    id: 'fake-6',
+    title: 'Flutter Study Jam',
+    description: 'Cùng thực hành Flutter qua Google Meet.',
+    location: 'Google Meet',
+    startAt: _at(12, 20),
+    authorName: 'Team Mobile',
+    participantCount: 12,
+  ),
 ];
+
+// shortcut: phân loại mẫu theo id, thay bằng kind/is_online khi nối Supabase.
+const fakeMeetingIds = {'fake-2', 'fake-5'};
+const fakeOnlineEventIds = {'fake-2', 'fake-6'};
+
+final fakeUpcomingEvents = fakeEvents
+    .where((event) => !fakeMeetingIds.contains(event.id))
+    .toList();
+final fakeUpcomingMeetings = fakeEvents
+    .where((event) => fakeMeetingIds.contains(event.id))
+    .toList();
+
+/// Dữ liệu hiển thị tạm cho #6 trong khi Event chưa có loại buổi và avatar.
+const fakeEventTypes = {
+  'fake-1': 'Workshop',
+  'fake-2': 'Developer Meeting',
+  'fake-3': 'Tech Talk',
+  'fake-4': 'Bonding',
+  'fake-5': 'Leadership Meeting',
+  'fake-6': 'Study Jam',
+};
+const fakeParticipantInitials = 'AMKHLT';
