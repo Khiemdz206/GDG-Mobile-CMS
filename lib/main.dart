@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
@@ -15,8 +16,8 @@ import 'package:gdgocms/core/theme/app_fonts.dart';
 /// Quản lý vòng đời khởi tạo và cấu hình [MaterialApp].
 
 /// Hàm khởi chạy ứng dụng [main].
+///
 /// Thực hiện các tác vụ chuẩn bị:
-/// -----
 /// 1. Khởi tạo binding cho Flutter Framework.
 /// 2. Đọc cấu hình và kết nối Supabase (SDK tự khôi phục phiên đăng nhập đã lưu).
 /// 3. Quyết định route khởi đầu dựa trên trạng thái đăng nhập.
@@ -70,10 +71,11 @@ class _ConfigErrorApp extends StatelessWidget {
 }
 
 /// [CMSApp] là Widget gốc cấu hình toàn bộ ứng dụng.
+///
 /// Tại đây thiết lập:
 /// - [ThemeData]: Định nghĩa Style Guide (Màu sắc, Font chữ, Button Style).
 /// - [initialLocation]: Xác định route hiển thị đầu tiên sau khi Splash kết thúc.
-/// [CMSApp] là Widget gốc cấu hình toàn bộ ứng dụng.
+/// - Lắng nghe sự kiện khôi phục mật khẩu (issue #9) cho cả vòng đời app.
 class CMSApp extends StatefulWidget {
   /// Route đầu tiên được truyền vào từ hàm [main].
   final String initialLocation;
@@ -93,7 +95,8 @@ class _CMSAppState extends State<CMSApp> {
     super.initState();
     _router = AppRouter.createRouter(initialLocation: widget.initialLocation);
 
-    // Lắng nghe sự kiện khôi phục mật khẩu trên toàn bộ ứng dụng
+    // Người dùng bấm link đặt lại mật khẩu trong email: Supabase đăng nhập tạm
+    // bằng link đó và phát sự kiện passwordRecovery, lúc này mở màn đặt mật khẩu mới.
     _authSub = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
       if (data.event == AuthChangeEvent.passwordRecovery) {
         _router.go(AppRoutes.resetPassword);
@@ -104,6 +107,7 @@ class _CMSAppState extends State<CMSApp> {
   @override
   void dispose() {
     _authSub?.cancel();
+    _router.dispose();
     super.dispose();
   }
 
@@ -122,6 +126,8 @@ class _CMSAppState extends State<CMSApp> {
           seedColor: AppColors.primary,
           primary: AppColors.primary,
         ),
+
+        /// [inputDecorationTheme] quy định hình dáng đồng nhất cho các ô nhập liệu (TextField).
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: Colors.white,
@@ -139,6 +145,8 @@ class _CMSAppState extends State<CMSApp> {
           ),
           hintStyle: AppTextStyles.subtitle2,
         ),
+
+        /// [textTheme] tích hợp Google Fonts (Inter) và ánh xạ các style từ [AppTextStyles].
         textTheme: GoogleFonts.interTextTheme().copyWith(
           displayLarge: AppTextStyles.h1,
           displayMedium: AppTextStyles.h2,
@@ -147,6 +155,8 @@ class _CMSAppState extends State<CMSApp> {
           bodyLarge: AppTextStyles.subtitle1,
           labelLarge: AppTextStyles.body1,
         ),
+
+        /// [elevatedButtonTheme] định nghĩa giao diện mặc định cho các nút bấm chính.
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,

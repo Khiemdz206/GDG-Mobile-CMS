@@ -30,4 +30,3 @@ linter:
 dart_code_metrics:
   extends:
     - recommended
-

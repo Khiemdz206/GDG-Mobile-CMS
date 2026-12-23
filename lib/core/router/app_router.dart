@@ -13,7 +13,7 @@ import 'package:gdgocms/features/login/ui/login_screen.dart';
 import 'package:gdgocms/features/login/ui/onboarding_screen.dart';
 import 'package:gdgocms/features/login/ui/register_screen.dart';
 import 'package:gdgocms/features/main/ui/home/ui/home_screen.dart';
-import 'package:gdgocms/features/login/ui/forgot_password_dialog.dart';
+import 'package:gdgocms/features/login/ui/reset_password_screen.dart';
 
 class AppRoutes {
   static const String onboarding = '/onboarding';
