@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:gdgocms/features/events/ui/event_detail_screen.dart';
 import 'package:gdgocms/features/events/ui/event_form_screen.dart';
-import 'package:gdgocms/features/events/ui/upcoming_events_screen.dart';
+import 'package:gdgocms/features/events/ui/meetings_screen.dart';
 import 'package:gdgocms/features/explore/ui/explore_screen.dart';
 import 'package:gdgocms/features/leaderboards/ui/leaderboards_screen.dart';
 import 'package:gdgocms/features/memories/ui/memory_detail_screen.dart';
@@ -53,7 +53,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutes.events,
-          builder: (context, state) => const UpcomingEventsScreen(),
+          builder: (context, state) => const MeetingsScreen(),
         ),
         GoRoute(
           path: AppRoutes.eventDetail,

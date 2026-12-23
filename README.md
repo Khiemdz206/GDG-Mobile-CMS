@@ -7,7 +7,7 @@ App Flutter cho thành viên CLB: đăng ký/đăng nhập, xem lịch và sự 
 
 ## Tiến độ
 
-Cập nhật lần cuối: 06/12/2026. Ai làm xong một mục thì sửa bảng này trong cùng PR.
+Cập nhật lần cuối: 23/12/2026. Ai làm xong một mục thì sửa bảng này trong cùng PR.
 
 **Đã chạy được** (đã thử với Supabase thật):
 
@@ -18,12 +18,12 @@ Cập nhật lần cuối: 06/12/2026. Ai làm xong một mục thì sửa bản
 | Giữ đăng nhập | Mở lại app vào thẳng Home |
 | Trang chủ | Lịch tháng, 4 nút chức năng |
 | Hồ sơ | Giao diện mới theo Figma (ảnh bìa, avatar, Display name, Username, Team — giai đoạn 1 dùng dữ liệu giả, chưa nối Supabase) |
-| Danh sách sự kiện sắp tới | Đọc bảng `events`, dạng thẻ vuốt |
 
 **Có giao diện, chưa có chức năng:**
 
 | Phần | Còn thiếu |
 |---|---|
+| Meetings (#5) | Đã có hàng Upcoming Events cuộn ngang, danh sách Upcoming Meetings, avatar mẫu, mở chi tiết và trạng thái rỗng. Đang dùng `fake_events.dart`; chưa nối Supabase. Nút **+** báo chưa triển khai (chức năng thuộc issue Meeting Information). |
 | Màn Explore (Teammates) | Đang dùng dữ liệu giả, chưa nối Supabase |
 | Nút Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
 | Tab Memories | Đã có lưới ảnh 3 cột (#10) và màn đăng ảnh `/memories/new` (#18) với dữ liệu giả; chưa nối Supabase Storage, chưa có màn xem chi tiết ảnh |
@@ -71,6 +71,10 @@ flutter run --dart-define-from-file=env.json
 
 Trong VS Code chỉ cần bấm F5 (cấu hình **GDG CMS** đã truyền sẵn `env.json`). Emulator chạy nặng thì xem app trên Chrome: [mục 3](#3-xem-thử-app-của-một-pr-trên-chrome).
 
+**Dùng Android Studio trên Windows:** mở thư mục gốc repo, vào **Settings → Languages & Frameworks → Flutter**, chọn đường dẫn Flutter SDK đúng bản trong `.fvmrc` (ví dụ `D:\programming\flutter-3.41.6`). Trong **Tools → SDK Manager → SDK Tools**, cài **Android SDK Command-line Tools**. Chọn Java 21 cho Gradle nếu Android Studio đang dùng Java mới hơn; có thể đặt bằng `flutter config --jdk-dir="đường dẫn JDK 21"` trong Terminal tại thư mục gốc repo. JDK là bộ công cụ Java dùng để build Android.
+
+Mở **Tools → Device Manager**, chạy giả lập, rồi chọn thiết bị đó trên thanh công cụ. Chọn cấu hình chạy **GDG CMS** (đã có trong `.run/`) và bấm **Run**. Mong đợi: app mở Onboarding khi `env.json` hợp lệ. Chưa có URL/key thì xin người quản lý theo [docs/SUPABASE.md](docs/SUPABASE.md); app sẽ báo cấu hình thiếu/sai cho đến khi điền đủ.
+
 Mong đợi: app mở màn Onboarding. Đăng ký một tài khoản test bằng email để vào Home.
 
 **Lỗi thường gặp**
@@ -79,6 +83,9 @@ Mong đợi: app mở màn Onboarding. Đăng ký một tài khoản test bằng
 |---|---|
 | `The current Dart SDK version is ...` | Flutter cũ hơn bản trong `.fvmrc`; cài đúng bản |
 | `No connected devices` | Mở emulator trước, kiểm tra bằng `flutter devices` |
+| `device offline` | Trong Device Manager, chọn **Cold Boot** cho giả lập (khởi động lại, không dùng trạng thái lưu trước). Không cần xoá dữ liệu máy ảo. |
+| Lỗi Java/Gradle với Java 25 | Dùng JDK 21 rồi chạy lại; không nâng Gradle chỉ để khớp Java trên máy mình |
+| `'C:\Users\Tên' is not recognized` hoặc SDK path có dấu cách | Cài Flutter/Android SDK vào đường dẫn không có dấu cách, chọn lại Flutter SDK trong Settings và chạy `flutter config --android-sdk="đường dẫn Android SDK"` |
 | App báo "Thiếu cấu hình Supabase" | Chưa tạo `env.json` hoặc chạy thiếu `--dart-define-from-file=env.json` |
 | Đăng ký xong không vào được app | Project Supabase đang bật xác minh email: mở email, bấm link, rồi đăng nhập |
 
@@ -189,7 +196,7 @@ File màn và route đã tạo sẵn, đang hiện chữ "Đang làm ở issue #
 | Issue | Người | File của bạn | File có sẵn cần sửa |
 |---|---|---|---|
 | #4 Trang chủ | Tuấn | `main/ui/home/ui/widgets/day_events_list.dart` | `main/ui/home/ui/homepage.dart` |
-| #5 Màn Meeting | Lâm | `events/ui/meetings_screen.dart` | Xong thì đổi route `/events` sang màn này, xoá `events/ui/upcoming_events_screen.dart` |
+| #5 Màn Meeting | Lâm | `events/ui/meetings_screen.dart` | Route `/events` đã dùng màn Meetings; màn thẻ vuốt cũ đã xoá |
 | #6 Meeting Information | Quyền | `events/ui/event_detail_screen.dart` | |
 | #7 Explore | Mạnh | `explore/ui/explore_screen.dart` | |
 | #8 Profile | Kiên | `main/ui/profile/ui/profile_screen.dart`, widget con trong `main/ui/profile/ui/widgets/` | |
