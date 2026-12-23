@@ -58,22 +58,39 @@ class AppRouter {
         GoRoute(
           path: AppRoutes.eventDetail,
           pageBuilder: (context, state) {
-            final extra = state.extra;
-            if (extra is! Map<String, dynamic>) {
-              throw ArgumentError(
-                'Expected Map<String, dynamic> in state.extra for event detail route.',
-              );
-            }
-
+            final data = resolveEventDetail(
+              state.uri.queryParameters['id'],
+              state.extra,
+            );
             return CustomTransitionPage<void>(
               key: state.pageKey,
-              transitionDuration: const Duration(milliseconds: 600),
-              reverseTransitionDuration: const Duration(milliseconds: 500),
-              child: EventDetailScreen(data: extra),
+              opaque: false,
+              barrierColor: Colors.black38,
+              child: EventDetailScreen(
+                key: ValueKey(data?['id']),
+                data: data,
+                onClose: () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    context.go(AppRoutes.events);
+                  }
+                },
+              ),
               transitionsBuilder:
-                  (context, animation, secondaryAnimation, child) {
-                    return FadeTransition(opacity: animation, child: child);
-                  },
+                  (context, animation, secondaryAnimation, child) =>
+                      SlideTransition(
+                        position:
+                            Tween(
+                              begin: const Offset(0, 1),
+                              end: Offset.zero,
+                            ).animate(
+                              animation.drive(
+                                CurveTween(curve: Curves.easeOutCubic),
+                              ),
+                            ),
+                        child: child,
+                      ),
             );
           },
         ),

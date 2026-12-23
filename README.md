@@ -19,11 +19,18 @@ Cập nhật lần cuối: 23/12/2026. Ai làm xong một mục thì sửa bản
 | Trang chủ | Lịch tháng, 4 nút chức năng |
 | Hồ sơ | Giao diện mới theo Figma (ảnh bìa, avatar, Display name, Username, Team — giai đoạn 1 dùng dữ liệu giả, chưa nối Supabase) |
 
+**Giai đoạn 1 — dữ liệu mẫu**
+
+| Phần | Cách thử |
+|---|---|
+| Chi tiết sự kiện (#6) | Mở từ danh sách hoặc dùng `/events/detail?id=fake-1`. ID không hợp lệ hiện thông báo. |
+| Tham gia sự kiện (#6) | Bấm + để tham gia, bấm lại để huỷ. Số người thay đổi ngay. Trạng thái và ghi chú chỉ giữ khi đang mở màn hình. |
+
 **Có giao diện, chưa có chức năng:**
 
 | Phần | Còn thiếu |
 |---|---|
-| Meetings (#5) | Đã có hàng Upcoming Events cuộn ngang, danh sách Upcoming Meetings, avatar mẫu, mở chi tiết và trạng thái rỗng. Đang dùng `fake_events.dart`; chưa nối Supabase. Nút **+** báo chưa triển khai (chức năng thuộc issue Meeting Information). |
+| Meetings (#5) | Đã có hàng Upcoming Events cuộn ngang, danh sách Upcoming Meetings, avatar mẫu, mở chi tiết và trạng thái rỗng. Đang dùng `fake_events.dart`; chưa nối Supabase. Nút **+** mở chi tiết ở trạng thái đã tham gia (#6). |
 | Màn Explore (Teammates) | Đang dùng dữ liệu giả, chưa nối Supabase |
 | Nút Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
 | Tab Memories | Đã có lưới ảnh 3 cột (#10) và màn đăng ảnh `/memories/new` (#18) với dữ liệu giả; chưa nối Supabase Storage, chưa có màn xem chi tiết ảnh |
@@ -31,8 +38,6 @@ Cập nhật lần cuối: 23/12/2026. Ai làm xong một mục thì sửa bản
 | Quên mật khẩu | Bấm mở popup tạm, chưa gửi email |
 | Đăng nhập Google | Nút chưa nối chức năng |
 | Đổi ảnh đại diện, ảnh bìa | Chưa có nơi lưu ảnh |
-| Tham gia sự kiện | Database có bảng `event_participants`, app chưa có nút |
-| Màn chi tiết sự kiện | Mở thẳng bằng đường dẫn (không qua danh sách) bị lỗi |
 
 **Chưa làm:**
 

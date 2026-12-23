@@ -79,3 +79,14 @@ final fakeUpcomingEvents = fakeEvents
 final fakeUpcomingMeetings = fakeEvents
     .where((event) => fakeMeetingIds.contains(event.id))
     .toList();
+
+/// Dữ liệu hiển thị tạm cho #6 trong khi Event chưa có loại buổi và avatar.
+const fakeEventTypes = {
+  'fake-1': 'Workshop',
+  'fake-2': 'Developer Meeting',
+  'fake-3': 'Tech Talk',
+  'fake-4': 'Bonding',
+  'fake-5': 'Leadership Meeting',
+  'fake-6': 'Study Jam',
+};
+const fakeParticipantInitials = 'AMKHLT';

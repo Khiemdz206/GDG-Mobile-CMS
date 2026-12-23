@@ -81,25 +81,32 @@ void main() {
       find.byType(EventDetailScreen),
     );
     expect(detail.data, fakeUpcomingMeetings.first.toViewData());
-    await tester.tap(find.byIcon(Icons.arrow_drop_down_circle));
+    await tester.tap(find.bySemanticsLabel('Đóng'));
     await tester.pumpAndSettle();
     expect(find.byType(MeetingsScreen), findsOneWidget);
   });
 
-  testWidgets('nút + báo chưa triển khai, không báo tham gia thành công', (
+  testWidgets('nút + mở đúng cuộc họp, có thể huỷ và không lưu sau khi đóng', (
     tester,
   ) async {
     await openMeetings(tester);
-    final join = find.byTooltip('Tham gia cuộc họp (chưa triển khai)').first;
+    final join = find.byTooltip('Tham gia cuộc họp').first;
     await tester.ensureVisible(join);
     await tester.pumpAndSettle();
     await tester.tap(join);
     await tester.pumpAndSettle();
-    expect(
-      find.text('Chức năng tham gia cuộc họp chưa được triển khai.'),
-      findsOneWidget,
-    );
-    expect(find.byType(EventDetailScreen), findsNothing);
+    expect(find.text('Developer Meeting'), findsOneWidget);
+    expect(find.text('9 người tham gia'), findsOneWidget);
+    await tester.tap(find.byTooltip('Huỷ tham gia'));
+    await tester.pumpAndSettle();
+    expect(find.text('8 người tham gia'), findsOneWidget);
+    await tester.tap(find.byTooltip('Tham gia'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Đóng'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Họp team Mobile'));
+    await tester.pumpAndSettle();
+    expect(find.text('8 người tham gia'), findsOneWidget);
   });
 
   testWidgets('danh sách rỗng có hướng dẫn cho từng nhóm', (tester) async {
