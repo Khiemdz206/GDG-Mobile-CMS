@@ -6,6 +6,7 @@ import 'package:gdgocms/features/events/data/event.dart';
 import 'package:gdgocms/features/events/data/fake_events.dart';
 import 'package:gdgocms/features/events/ui/event_detail_screen.dart';
 import 'package:gdgocms/features/events/ui/meetings_screen.dart';
+import 'package:gdgocms/features/events/ui/widgets/meeting_card.dart';
 
 void main() {
   setUp(() => GoogleFonts.config.allowRuntimeFetching = false);
@@ -52,6 +53,15 @@ void main() {
           widget is SingleChildScrollView &&
           widget.scrollDirection == Axis.horizontal,
     );
+    final cards = find.descendant(
+      of: horizontal,
+      matching: find.byType(MeetingCard),
+    );
+    final heights = cards
+        .evaluate()
+        .map((element) => tester.getSize(find.byWidget(element.widget)).height)
+        .toSet();
+    expect(heights, hasLength(1));
     await tester.drag(horizontal, const Offset(-600, 0));
     await tester.pumpAndSettle();
     expect(find.text('Bonding Noel').hitTestable(), findsOneWidget);

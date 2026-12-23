@@ -83,6 +83,7 @@ class MeetingCard extends StatelessWidget {
                   ],
                 )
               : Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Icon(
                       isOnline
