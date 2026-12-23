@@ -32,6 +32,7 @@ void main() {
       AppRoutes.settings,
       AppRoutes.memoryDetail,
       AppRoutes.postMemory,
+      AppRoutes.resetPassword,
     ];
     expect(paths.toSet(), hasLength(paths.length));
   });

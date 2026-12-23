@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
@@ -73,13 +75,41 @@ class _ConfigErrorApp extends StatelessWidget {
 /// Tại đây thiết lập:
 /// - [ThemeData]: Định nghĩa Style Guide (Màu sắc, Font chữ, Button Style).
 /// - [initialLocation]: Xác định route hiển thị đầu tiên sau khi Splash kết thúc.
-class CMSApp extends StatelessWidget {
+/// - Lắng nghe sự kiện khôi phục mật khẩu (issue #9) cho cả vòng đời app.
+class CMSApp extends StatefulWidget {
   /// Route đầu tiên được truyền vào từ hàm [main].
   final String initialLocation;
-  final GoRouter _router;
 
-  CMSApp({super.key, required this.initialLocation})
-    : _router = AppRouter.createRouter(initialLocation: initialLocation);
+  const CMSApp({super.key, required this.initialLocation});
+
+  @override
+  State<CMSApp> createState() => _CMSAppState();
+}
+
+class _CMSAppState extends State<CMSApp> {
+  late final GoRouter _router;
+  StreamSubscription<AuthState>? _authSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _router = AppRouter.createRouter(initialLocation: widget.initialLocation);
+
+    // Người dùng bấm link đặt lại mật khẩu trong email: Supabase đăng nhập tạm
+    // bằng link đó và phát sự kiện passwordRecovery, lúc này mở màn đặt mật khẩu mới.
+    _authSub = Supabase.instance.client.auth.onAuthStateChange.listen((data) {
+      if (data.event == AuthChangeEvent.passwordRecovery) {
+        _router.go(AppRoutes.resetPassword);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    _router.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

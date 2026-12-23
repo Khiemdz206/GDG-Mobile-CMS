@@ -13,6 +13,7 @@ import 'package:gdgocms/features/login/ui/login_screen.dart';
 import 'package:gdgocms/features/login/ui/onboarding_screen.dart';
 import 'package:gdgocms/features/login/ui/register_screen.dart';
 import 'package:gdgocms/features/main/ui/home/ui/home_screen.dart';
+import 'package:gdgocms/features/login/ui/reset_password_screen.dart';
 
 class AppRoutes {
   static const String onboarding = '/onboarding';
@@ -28,6 +29,7 @@ class AppRoutes {
   static const String settings = '/settings';
   static const String memoryDetail = '/memories/detail';
   static const String postMemory = '/memories/new';
+  static const String resetPassword = '/reset-password';
 }
 
 class AppRouter {
@@ -121,6 +123,10 @@ class AppRouter {
         GoRoute(
           path: AppRoutes.postMemory,
           builder: (context, state) => const PostMemoryScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.resetPassword,
+          builder: (context, state) => const ResetPasswordScreen(),
         ),
       ],
     );
