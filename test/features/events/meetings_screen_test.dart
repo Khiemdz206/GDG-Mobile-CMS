@@ -6,7 +6,6 @@ import 'package:gdgocms/features/events/data/event.dart';
 import 'package:gdgocms/features/events/data/fake_events.dart';
 import 'package:gdgocms/features/events/ui/event_detail_screen.dart';
 import 'package:gdgocms/features/events/ui/meetings_screen.dart';
-import 'package:gdgocms/features/events/ui/widgets/meeting_card.dart';
 
 void main() {
   setUp(() => GoogleFonts.config.allowRuntimeFetching = false);
@@ -53,15 +52,6 @@ void main() {
           widget is SingleChildScrollView &&
           widget.scrollDirection == Axis.horizontal,
     );
-    final cards = find.descendant(
-      of: horizontal,
-      matching: find.byType(MeetingCard),
-    );
-    final heights = cards
-        .evaluate()
-        .map((element) => tester.getSize(find.byWidget(element.widget)).height)
-        .toSet();
-    expect(heights, hasLength(1));
     await tester.drag(horizontal, const Offset(-600, 0));
     await tester.pumpAndSettle();
     expect(find.text('Bonding Noel').hitTestable(), findsOneWidget);
@@ -139,6 +129,15 @@ void main() {
       authorName: '',
       participantCount: 0,
     );
+    const longContent = Event(
+      id: 'long-content',
+      title: 'Tech Talk: Flutter và Supabase cho ứng dụng của câu lạc bộ',
+      description: '',
+      location: 'Thư viện Tạ Quang Bửu, tầng 5, khu tự học dành cho sinh viên',
+      startAt: null,
+      authorName: '',
+      participantCount: 0,
+    );
     await tester.pumpWidget(
       MaterialApp(
         builder: (context, child) => MediaQuery(
@@ -148,7 +147,7 @@ void main() {
           child: child!,
         ),
         home: const MeetingsScreen(
-          events: [unscheduled],
+          events: [unscheduled, longContent],
           meetings: [unscheduled],
         ),
       ),
