@@ -19,13 +19,6 @@ Cập nhật lần cuối: 23/12/2026. Ai làm xong một mục thì sửa bản
 | Trang chủ | Lịch tháng, 4 nút chức năng |
 | Hồ sơ | Giao diện mới theo Figma (ảnh bìa, avatar, Display name, Username, Team — giai đoạn 1 dùng dữ liệu giả, chưa nối Supabase) |
 
-**Giai đoạn 1 — dữ liệu mẫu**
-
-| Phần | Cách thử |
-|---|---|
-| Chi tiết sự kiện (#6) | Mở từ danh sách hoặc dùng `/events/detail?id=fake-1`. ID không hợp lệ hiện thông báo. |
-| Tham gia sự kiện (#6) | Bấm + để tham gia, bấm lại để huỷ. Số người thay đổi ngay. Trạng thái và ghi chú chỉ giữ khi đang mở màn hình. |
-
 **Có giao diện, chưa có chức năng:**
 
 | Phần | Còn thiếu |
@@ -35,7 +28,9 @@ Cập nhật lần cuối: 23/12/2026. Ai làm xong một mục thì sửa bản
 | Nút Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
 | Tab Memories | Đã có lưới ảnh 3 cột (#10) và màn đăng ảnh `/memories/new` (#18) với dữ liệu giả; chưa nối Supabase Storage, chưa có màn xem chi tiết ảnh |
 | Chuông thông báo | Chưa làm |
-| Quên mật khẩu | Bấm mở popup tạm, chưa gửi email |
+| Chi tiết sự kiện (#6) | Mở từ danh sách hoặc bằng `/events/detail?id=fake-1`, id sai hiện thông báo. Đang dùng dữ liệu giả, chưa nối Supabase |
+| Tham gia sự kiện (#6) | Nút + đổi số người ngay trên màn, đóng là mất; chưa lưu vào bảng `event_participants` |
+| Quên mật khẩu (#9) | Popup gửi email đặt lại và màn đặt mật khẩu mới `/reset-password` đã có. Cần thêm Redirect URLs trên Supabase (`gdgcms://reset-password` và địa chỉ web) rồi mới thử trọn luồng được |
 | Đăng nhập Google | Nút chưa nối chức năng |
 | Đổi ảnh đại diện, ảnh bìa | Chưa có nơi lưu ảnh |
 
@@ -205,7 +200,7 @@ File màn và route đã tạo sẵn, đang hiện chữ "Đang làm ở issue #
 | #6 Meeting Information | Quyền | `events/ui/event_detail_screen.dart` | |
 | #7 Explore | Mạnh | `explore/ui/explore_screen.dart` | |
 | #8 Profile | Kiên | `main/ui/profile/ui/profile_screen.dart`, widget con trong `main/ui/profile/ui/widgets/` | |
-| #9 Quên mật khẩu | Huy | `login/ui/forgot_password_dialog.dart` | |
+| #9 Quên mật khẩu | Huy | `login/ui/forgot_password_dialog.dart` | Màn đặt mật khẩu mới: `login/ui/reset_password_screen.dart` |
 | #10 Lưới Memories | Minh | `memories/ui/memories_screen.dart` | |
 | #11 Xem ảnh, cảm xúc | Minh | `memories/ui/memory_detail_screen.dart` | |
 | #11 Bình luận | Quyền | `memories/ui/widgets/comment_section.dart` | |
