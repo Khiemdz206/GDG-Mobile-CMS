@@ -17,14 +17,15 @@ Cập nhật lần cuối: 23/12/2026. Ai làm xong một mục thì sửa bản
 | Đăng ký, đăng nhập, đăng xuất | Bằng email, báo lỗi tiếng Việt |
 | Giữ đăng nhập | Mở lại app vào thẳng Home |
 | Trang chủ | Lịch tháng, 4 nút chức năng |
-| Hồ sơ | Xem, sửa họ tên, hiện role |
+| Hồ sơ | Giao diện mới theo Figma (ảnh bìa, avatar, Display name, Username, Team — giai đoạn 1 dùng dữ liệu giả, chưa nối Supabase) |
 
 **Có giao diện, chưa có chức năng:**
 
 | Phần | Còn thiếu |
 |---|---|
 | Meetings (#5) | Đã có hàng Upcoming Events cuộn ngang, danh sách Upcoming Meetings, avatar mẫu, mở chi tiết và trạng thái rỗng. Đang dùng `fake_events.dart`; chưa nối Supabase. Nút **+** báo chưa triển khai (chức năng thuộc issue Meeting Information). |
-| Nút Teammates, Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
+| Màn Explore (Teammates) | Đang dùng dữ liệu giả, chưa nối Supabase |
+| Nút Leaderboards, Tools ở trang chủ | Bấm mở màn tạm, chưa có giao diện |
 | Tab Memories | Màn tạm, chưa có giao diện |
 | Chuông thông báo | Chưa làm |
 | Quên mật khẩu | Bấm mở popup tạm, chưa gửi email |
