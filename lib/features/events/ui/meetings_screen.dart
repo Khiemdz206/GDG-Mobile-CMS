@@ -81,10 +81,6 @@ class MeetingsScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 24),
                 child: MeetingCard(event: meeting, isMeeting: true),
               ),
-            const Text(
-              'Dữ liệu mẫu · Chưa kết nối Supabase',
-              style: TextStyle(color: AppColors.grey, fontSize: 12),
-            ),
           ],
         ),
       ),

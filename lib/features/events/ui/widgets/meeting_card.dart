@@ -126,7 +126,7 @@ class _Participants extends StatelessWidget {
   Widget build(BuildContext context) {
     final visibleCount = math.min(math.max(count, 0), 5);
     return Semantics(
-      label: '$count người tham gia (dữ liệu mẫu)',
+      label: '$count người tham gia',
       child: ExcludeSemantics(
         child: Wrap(
           spacing: 2,
