@@ -70,14 +70,11 @@ class MeetingCard extends StatelessWidget {
                     ),
                     IconButton(
                       color: AppColors.primary,
-                      onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Chức năng tham gia cuộc họp chưa được triển khai.',
-                          ),
-                        ),
+                      onPressed: () => context.push(
+                        AppRoutes.eventDetail,
+                        extra: {...data, 'joined': true},
                       ),
-                      tooltip: 'Tham gia cuộc họp (chưa triển khai)',
+                      tooltip: 'Tham gia cuộc họp',
                       icon: const Icon(Icons.add_box_outlined, size: 22),
                     ),
                   ],
